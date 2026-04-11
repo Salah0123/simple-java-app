@@ -1,6 +1,7 @@
 node{
     git_branch = 'main'
     git_url = 'https://github.com/Salah0123/simple-java-app.git'
+    def mvnHome = tool 'maven3'
     stage('Checkout'){
         git branch: git_branch, url: git_url
     }
