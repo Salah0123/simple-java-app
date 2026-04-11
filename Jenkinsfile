@@ -7,7 +7,7 @@ node{
     }
     stage('Build'){
         try {
-            sh 'mvn clean package'
+            sh "${mvnHome}/bin/mvn clean package"
             sh 'echo "Building the application..."'
         } catch (err) {
             error "Build failed: ${err}"
