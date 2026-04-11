@@ -15,10 +15,10 @@ node{
         
     }
     stage('test'){
-        if (env.BRANCH_NAME == 'feat') {
-            sh 'echo "Running tests for branch ${env.BRANCH_NAME}"'
+    if (git_branch == 'feat') { 
+            sh "echo 'Running tests for branch ${git_branch}'"
         } else {
-            sh 'echo "Skipping tests for branch ${env.BRANCH_NAME}"'
+            sh "echo 'Skipping tests for branch ${git_branch}'"
         }
     }
 }
