@@ -54,10 +54,22 @@ pipeline{
     }
     post {
         success {
-            slackSend channel: '#ci_cd', message: '"started ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"', teamDomain: 'hossam-6vy2951', tokenCredentialId: 'slack-notifications'
+            slackSend(
+                color: 'good', 
+                channel: '#ci_cd', 
+                message: "✅ Started: ${env.JOB_NAME} Build #${env.BUILD_NUMBER} - Check it here: ${env.BUILD_URL}",
+                teamDomain: 'hossam-6vy2951', 
+                tokenCredentialId: 'slack-notifications'
+            )
         }
         failure {
-            slackSend channel: '#ci_cd', message: '"failed ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"', teamDomain: 'hossam-6vy2951', tokenCredentialId: 'slack-notifications'
+            slackSend(
+                color: 'danger', 
+                channel: '#ci_cd', 
+                message: "❌ Failed: ${env.JOB_NAME} Build #${env.BUILD_NUMBER} - Details: ${env.BUILD_URL}",
+                teamDomain: 'hossam-6vy2951', 
+                tokenCredentialId: 'slack-notifications'
+            )
         }
     }
 
