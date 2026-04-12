@@ -25,11 +25,14 @@
 
 
 pipeline{
-    agent any
+    agent {
+        label 'aws-agent'
+    }
     stages{
         stage('Build'){
             steps{
                 script{
+                    sh 'mvn clean package'
                     echo 'Building the application...'
                 }
             }
@@ -49,6 +52,15 @@ pipeline{
             }
         }
     }
+    post {
+        success {
+            slackSend channel: '#ci_cd', message: '"started ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"', teamDomain: 'hossam-6vy2951', tokenCredentialId: 'slack-notifications'
+        }
+        failure {
+            slackSend channel: '#ci_cd', message: '"failed ${env.JOB_NAME} ${env.BUILD_NUMBER} (<${env.BUILD_URL}|Open>)"', teamDomain: 'hossam-6vy2951', tokenCredentialId: 'slack-notifications'
+        }
+    }
+
 }
 
 
