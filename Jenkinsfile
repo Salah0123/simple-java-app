@@ -24,20 +24,61 @@
 // }
 
 
+// pipeline{
+//     agent {
+//         label 'aws-agent'
+//     }
+//     stages{
+//         stage('Build'){
+//             steps{
+//                 script{
+//                     sh 'mvn clean package'
+//                 }
+//             }
+//         }
+//         stage('Test'){
+//             steps{
+//                 script{
+//                     echo 'Running tests...'
+//                 }
+//             }
+//         }
+//         stage('Deploy'){
+//             steps{
+//                 script{
+//                     echo 'Deploying the application...'
+//                 }
+//             }
+//         }
+//     }
+// }
+
+
+
+
+
+
 pipeline{
-    agent: any
+    agent {
+        label 'aws-agent'
+    }
     stages{
         stage('Build'){
             steps{
                 script{
-                    echo 'Building the application...'
+                    sh 'docker build -t java-app .'
                 }
             }
         }
-        stage('Test'){
+        stage('push'){
             steps{
                 script{
-                    echo 'Running tests...'
+                    echo 'Pushing the image...'
+                    withCredentials([usernamePassword(credentialsId: 'docker hub', passwordVariable: 'Password', usernameVariable: 'Username')]) {
+                        sh 'docker login --username $Username --password $Password'
+                        sh 'docker tag java-app $Username/java-app'
+                        sh 'docker push $Username/java-app'
+                    }
                 }
             }
         }
@@ -45,15 +86,15 @@ pipeline{
             steps{
                 script{
                     echo 'Deploying the application...'
+                    withAWS(credentials: 'aws-ci', region: 'us-east-1') {
+                        sh 'aws eks update-kubeconfig --region us-east-1 --name eks'
+                        sh 'kubectl apply -f ./k8s/deployment.yaml'
+                    }
                 }
             }
         }
     }
 }
-
-
-
-
 
 
 
