@@ -87,7 +87,7 @@ pipeline{
                 script{
                     echo 'Deploying the application...'
                     withAWS(credentials: 'aws-ci', region: 'us-east-1') {
-                        sh 'aws eks update-kubeconfig --region us-east-1 --name eks'
+                        sh 'aws eks update-kubeconfig --region us-east-1 --name happy-hiphop-goose'
                         sh 'kubectl apply -f ./k8s/deployment.yaml'
                     }
                 }
